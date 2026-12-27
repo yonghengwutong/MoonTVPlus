@@ -49,7 +49,13 @@ function str(v: unknown): string {
 }
 
 function cleanTitle(s: string): string {
-  return s.replace(/\s+/g, ' ').trim().slice(0, MAX_TITLE);
+  return s
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/([\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])/g, '$1')
+    .slice(0, MAX_TITLE)
+    .trim();
 }
 
 function parseValue(title: string, raw: unknown): PinyinEntry | null {
@@ -79,17 +85,17 @@ function parseValue(title: string, raw: unknown): PinyinEntry | null {
     }
   }
   if (!obj || typeof obj !== 'object') return null;
-  const pinyin = str(obj.pinyin ?? obj.p).toLowerCase();
-  const initials = str(obj.initials ?? obj.i).toLowerCase();
+  const pinyin = str(obj.pinyin ?? obj.p ?? obj['拼音']).toLowerCase();
+  const initials = str(obj.initials ?? obj.i ?? obj['首字母']).toLowerCase();
   if (!pinyin && !initials) return null;
   return {
     title,
     pinyin,
     initials,
-    year: str(obj.year ?? obj.y),
-    type: str(obj.type ?? obj.ty),
-    poster: str(obj.poster ?? obj.po),
-    rate: str(obj.rate ?? obj.r),
+    year: str(obj.year ?? obj.y ?? obj['年份']),
+    type: str(obj.type ?? obj.ty ?? obj['类型']),
+    poster: str(obj.poster ?? obj.po ?? obj['海报']),
+    rate: str(obj.rate ?? obj.r ?? obj['评分']),
   };
 }
 
@@ -127,7 +133,7 @@ export async function GET(request: NextRequest) {
     const list: Array<PinyinEntry & { score: number }> = [];
     if (hash) {
       for (const [title, raw] of Object.entries(hash)) {
-        const e = parseValue(title, raw);
+        const e = parseValue(cleanTitle(title), raw);
         if (!e) continue;
         const score = scoreEntry(e, q);
         if (score > 0) list.push({ ...e, score });
