@@ -35,6 +35,18 @@ customPinyin({
   '仙剑奇侠传': 'xian jian qi xia zhuan',
   '白蛇传': 'bai she zhuan',
   '射雕英雄传': 'she diao ying xiong zhuan',
+  '凡人修仙传': 'fan ren xiu xian zhuan',
+  '虹猫蓝兔七侠传': 'hong mao lan tu qi xia zhuan',
+  '魁拔妖侠传': 'kui ba yao xia zhuan',
+  '少年歌行之暗河传': 'shao nian ge xing zhi an he zhuan',
+  '我的三体之章北海传': 'wo de san ti zhi zhang bei hai zhuan',
+  '仙武传': 'xian wu zhuan',
+  '水果传': 'shui guo zhuan',
+  '妖怪传': 'yao guai zhuan',
+  '火影忍者疾风传': 'huo ying ren zhe ji feng zhuan',
+  '命运之夜前传': 'ming yun zhi ye qian zhuan',
+  '我们的箱根驿传': 'wo men de xiang gen yi zhuan',
+  '小黄人大眼萌：神偷奶爸前传': 'xiao huang ren da yan meng : shen tou nai ba qian zhuan',
   '乐队的夏天': 'yue dui de xia tian',
 });
 
