@@ -1,0 +1,37 @@
+name: Update Pinyin Index
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每周一 03:17 UTC（北京时间 11:17）自动增量更新热门片拼音索引
+    - cron: '17 3 * * 1'
+  push:
+    paths:
+      - 'scripts/update-pinyin-index.mjs'
+      - '.github/workflows/update-pinyin-index.yml'
+
+jobs:
+  update-pinyin-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pinyin-pro (isolated)
+        run: npm install --prefix "$RUNNER_TEMP/pinyin" pinyin-pro@3.29.5
+
+      - name: Check script syntax
+        run: node --check scripts/update-pinyin-index.mjs
+
+      - name: Update Upstash pinyin index
+        env:
+          UPSTASH_URL: ${{ secrets.UPSTASH_URL }}
+          UPSTASH_TOKEN: ${{ secrets.UPSTASH_TOKEN }}
+          PINYIN_PRO_PATH: ${{ runner.temp }}/pinyin/node_modules/pinyin-pro
+        run: node scripts/update-pinyin-index.mjs --write
